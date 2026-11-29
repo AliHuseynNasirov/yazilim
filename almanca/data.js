@@ -1095,6 +1095,56 @@ export const CATEGORIES = [
           ['bis Samstag!', 'şənbəyədək!'],
         ],
       },
+      {
+        id: 'saat-uhr',
+        title: '🕰️ Wie spät ist es? Rəsmi və qeyri-rəsmi saat',
+        situation:
+          'Müəllim saatı soruşur, sən hər saatı İKİ formada deyirsən: əvvəl rəsmi (24 saat: "achtzehn Uhr dreißig"), müəllim düzdür deyəndə — qeyri-rəsmi (1–12: "halb sieben"). Hər dərsdə 10 saat: 5-i rəqəmlə (18:30), 5-i azərbaycanca ("axşam yeddinin yarısı"). Növbəti dərsdə başqa 10 saat gəlir — günün bütün saatları (5 dəqiqə addımla) soruşulandan sonra yenidən başlayır.',
+        uhr: true,
+        lines: [
+          ['A', 'Wie spät ist es? (18:30)', 'Saat neçədir?'],
+          ['B', 'Es ist achtzehn Uhr dreißig.', 'Saat on səkkiz otuzdur. (rəsmi)'],
+          ['A', 'Richtig! Und jetzt inoffiziell, bitte.', 'Düzdür! İndi qeyri-rəsmi de.'],
+          ['B', 'Es ist halb sieben.', 'Yeddinin yarısıdır. (qeyri-rəsmi)'],
+          ['A', 'Wie spät ist es? (7:45)', 'Saat neçədir?'],
+          ['B', 'Es ist sieben Uhr fünfundvierzig. — Es ist Viertel vor acht.', 'Yeddi qırx beşdir. — Səkkizə on beş dəqiqə qalır.'],
+        ],
+        rule: {
+          title: 'Saat: rəsmi (offiziell) və qeyri-rəsmi (inoffiziell)',
+          focus: 'Telling the time: official 24-hour form ("achtzehn Uhr dreißig") and informal 12-hour form ("halb sieben", "Viertel nach/vor", "fünf nach/vor", "fünf vor/nach halb").',
+          text: [
+            '<b>Rəsmi</b> (radio, vağzal, iş — 0–24): <i>achtzehn <b>Uhr</b> dreißig</i> (18:30) · <i>sieben Uhr fünf</i> (7:05) · <i><b>ein</b> Uhr</i> (1:00).',
+            '<b>Qeyri-rəsmi</b> (gündəlik — 1–12): <i>fünf <b>nach</b> sechs</i> (keçir) · <i>zehn <b>vor</b> sieben</i> (qalır) · <i><b>Viertel nach</b> sechs</i> (6:15) · <i><b>Viertel vor</b> sieben</i> (6:45).',
+            '<b>halb</b> — NÖVBƏTİ saatın yarısı (azərbaycancadakı kimi): 6:30 = <i><b>halb sieben</b></i> = yeddinin yarısı.',
+            ':25 = <i>fünf <b>vor halb</b> sieben</i> · :35 = <i>fünf <b>nach halb</b> sieben</i>.',
+            'Günün hissəsi (istəsən əlavə et): <i>morgens, vormittags, mittags, nachmittags, abends, nachts</i>.',
+          ],
+          tables: [
+            {
+              head: ['', 'rəsmi', 'qeyri-rəsmi'],
+              rows: [
+                ['18:00', 'achtzehn Uhr', 'sechs (Uhr)'],
+                ['18:15', 'achtzehn Uhr fünfzehn', 'Viertel nach sechs'],
+                ['18:30', 'achtzehn Uhr dreißig', 'halb sieben'],
+                ['18:45', 'achtzehn Uhr fünfundvierzig', 'Viertel vor sieben'],
+                ['18:50', 'achtzehn Uhr fünfzig', 'zehn vor sieben'],
+              ],
+            },
+          ],
+          tips: ['Tez-tez edilən səhvlər: ❌ 6:30 = halb sechs → ✅ halb sieben · ❌ 18:30 = sechs Uhr dreißig (rəsmidə 24 saat!) → ✅ achtzehn Uhr dreißig · ❌ eins Uhr → ✅ ein Uhr'],
+        },
+        vocab: [
+          ['Wie spät ist es?', 'Saat neçədir?'],
+          ['Wie viel Uhr ist es?', 'Saat neçədir?'],
+          ['die Uhr', 'saat'],
+          ['halb', 'yarım'],
+          ['das Viertel', 'dörddəbir (15 dəqiqə)'],
+          ['nach', 'keçir (sonra)'],
+          ['vor', 'qalır (əvvəl)'],
+          ['offiziell / inoffiziell', 'rəsmi / qeyri-rəsmi'],
+          ['morgens / abends / nachts', 'səhər / axşam / gecə'],
+        ],
+      },
     ],
   },
   {
