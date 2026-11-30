@@ -304,7 +304,12 @@ export class LiveSession {
       if (isFlush) {
         if (this.flushCapture) this.flushCapture.push(new Int16Array(buf.slice(0)));
       } else if (this.capture && this.sending) this.capture.push(new Int16Array(buf.slice(0)));
-      if (this.ready && (this.sending || isFlush)) {
+      if (this.o.holdBuffer && this.o.pushToTalk && this.sending && !isFlush) {
+        // "Bas və danış" + holdBuffer: düymə basılı ikən səsi GÖNDƏRMƏ — telefonda saxla. Server fasilədə
+        // "cümlə bitdi" deyə bilməsin; hamısı düymə buraxılanda birlikdə gedir. Uzun sükutları qısalt.
+        this.holdKeep(buf, sum / Math.max(1, pcm.length / 8) / 32768);
+      } else if (this.ready && (this.sending || isFlush)) {
+        if (isFlush) this.holdRelease();
         this.send({
           realtimeInput: { audio: { data: bytesToB64(new Uint8Array(buf)), mimeType: 'audio/pcm;rate=16000' } },
         });
@@ -323,7 +328,31 @@ export class LiveSession {
       }
       this.emit('utterance', pcm);
     }
-    if (isFlush && this.ready) this.sendSilenceAndEnd();
+    if (isFlush && this.ready) {
+      this.holdRelease(); // (son parça boş olsa belə) saxlanılan səs mütləq getsin
+      this.sendSilenceAndEnd();
+    }
+  }
+
+  // holdBuffer: basılı ikən gələn səs parçaları (sükut 0.6 san-dən uzun olmasın, cəmi ən çox ~2 dəq)
+  holdKeep(buf, level) {
+    if (!this.holdQ) {
+      this.holdQ = [];
+      this.holdSilent = 0;
+      this.holdBytes = 0;
+    }
+    const silent = level < 0.004;
+    this.holdSilent = silent ? this.holdSilent + 1 : 0;
+    if (silent && this.holdSilent > 6) return; // düşünərkən uzun sükut — göndərməyə ehtiyac yoxdur
+    this.holdQ.push(buf.slice(0));
+    this.holdBytes += buf.byteLength;
+    while (this.holdBytes > 16000 * 2 * 120 && this.holdQ.length > 1) this.holdBytes -= this.holdQ.shift().byteLength;
+  }
+  holdRelease() {
+    const q = this.holdQ || [];
+    this.holdQ = null;
+    if (q.length) this.L('mikrofon', `saxlanılan səs göndərilir: ${(this.holdBytes / 32000).toFixed(1)} san`);
+    for (const b of q) this.send({ realtimeInput: { audio: { data: bytesToB64(new Uint8Array(b)), mimeType: 'audio/pcm;rate=16000' } } });
   }
 
   // Server cümlənin bitdiyini sükutdan anlayır: düymə buraxılanda ~0.8 san sükut göndər, sonra "bitdi" de
@@ -356,7 +385,10 @@ export class LiveSession {
     this.capture = null;
     // Buferdə qalan son səsi də göndər, sonra "səs bitdi" de
     if (this.worklet) this.worklet.port.postMessage('flush');
-    else this.sendSilenceAndEnd();
+    else {
+      this.holdRelease();
+      this.sendSilenceAndEnd();
+    }
   }
 
   sendText(text) {

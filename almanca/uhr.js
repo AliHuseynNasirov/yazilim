@@ -283,6 +283,7 @@ export function renderUhr(ctx) {
       transcriptionLanguages: ['de-DE', 'az-AZ'],
       voice: s.voice,
       pushToTalk: ptt,
+      holdBuffer: true, // basılı ikən səsi saxla — buraxanda hamısı birlikdə getsin (fasilədə kəsilməsin)
       systemText: uhrPrompt(expl),
       log: (k, x) => dlog.add(k, x),
       tools: TOOLS,
