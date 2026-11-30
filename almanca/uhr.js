@@ -7,7 +7,7 @@
 import { LiveSession } from './live.js';
 import { plausibleTranscript } from './checker.js';
 import { correctionRules } from './prompt.js';
-import { ALL_TIMES, hhmm, official, informal, dayPartDe, azDescribe, checkOfficial, checkInformal, takeTimes, kinds } from './uhr-core.js';
+import { ALL_TIMES, hhmm, official, informal, informalAlt, dayPartDe, azDescribe, checkOfficial, checkInformal, takeTimes, kinds } from './uhr-core.js';
 import { dlog, showLogOverlay } from './log.js';
 
 const LANG = { az: 'Azerbaijani', tr: 'Turkish', de: 'very simple German' };
@@ -182,7 +182,7 @@ export function renderUhr(ctx) {
       <div class="uh-btns"><button type="button" id="uhHint">💡 Cavab</button></div>
       <div class="uh-ex ${st.tries ? 'show' : ''}" id="uhEx">
         <div><small>Rəsmi:</small> <i data-de="${esc(ex1)}">🔊 ${esc(ex1)}</i></div>
-        <div><small>Qeyri-rəsmi:</small> <i data-de="${esc(informal(t))}">🔊 ${esc(ex2)}</i></div>
+        <div><small>Qeyri-rəsmi:</small> <i data-de="${esc(informal(t))}">🔊 ${esc(ex2)}</i>${informalAlt(t) ? ` <small>və ya</small> <i data-de="${esc(informalAlt(t))}">🔊 ${esc(informalAlt(t))}</i>` : ''}</div>
       </div>`;
     $('#uhHint').addEventListener('click', () => $('#uhEx').classList.toggle('show'));
   }
@@ -289,8 +289,17 @@ export function renderUhr(ctx) {
       onTool(name, args) {
         stopWaiting();
         if (name !== 'learner_said') return 'unknown function';
-        if (args.heard) addLine('heardline', `🧑‍🏫 Müəllim eşitdi: ${args.heard}`);
-        return new Promise((r) => setTimeout(r, 500)).then(() => judge(args.heard));
+        // "Bas və danış": düymə hələ basılıdırsa — cümlə bitməyib. Buraxılana qədər gözlə, sonra BÜTÜN cümləni yoxla.
+        const holding = ptt && micBtn.classList.contains('hold');
+        const wait = holding ? waitRelease() : new Promise((r) => setTimeout(r, 500));
+        return wait.then(() => {
+          stopWaiting();
+          const heard = String(args.heard || '').trim();
+          const full = userUtter.trim();
+          const text = holding && plausibleTranscript(full) && full.length > heard.length ? full : heard;
+          if (text) addLine('heardline', `🧑‍🏫 Müəllim eşitdi: ${text}`);
+          return judge(text);
+        });
       },
       onEvent(type, data) {
         switch (type) {
@@ -370,6 +379,14 @@ export function renderUhr(ctx) {
 
   // Mikrofon
   let releaseTimer = null;
+  let releaseWaiters = [];
+  // düymə buraxılandan ~1.2 san sonra (son sözlərin yazısı da gəlsin) həll olunur
+  const waitRelease = () => new Promise((r) => releaseWaiters.push(r));
+  const notifyRelease = () => {
+    const w = releaseWaiters;
+    releaseWaiters = [];
+    if (w.length) setTimeout(() => w.forEach((f) => f()), 1200);
+  };
   function newPress() {
     userUtter = '';
     if (last && last.role === 'user') last.open = false;
@@ -391,6 +408,7 @@ export function renderUhr(ctx) {
     const up = () => {
       if (!micBtn.classList.contains('hold')) return;
       micBtn.classList.remove('hold');
+      notifyRelease();
       setStatus('⏳ Cavab gözlənilir…');
       releaseTimer = setTimeout(() => {
         releaseTimer = null;

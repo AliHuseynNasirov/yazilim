@@ -29,6 +29,12 @@ export function informal(t) {
     default: return m < 30 ? `${germanNumber(m)} nach ${H}` : `${germanNumber(60 - m)} vor ${N}`;
   }
 }
+// eyni saatın başqa düzgün qeyri-rəsmi forması (varsa)
+export function informalAlt(t) {
+  const h = Math.floor(t / 60), m = t % 60;
+  const H = hourWord(h12(h)), N = hourWord(h12(h + 1));
+  return { 20: `zehn vor halb ${N}`, 25: `fünfundzwanzig nach ${H}`, 35: `fünfundzwanzig vor ${N}`, 40: `zehn nach halb ${N}` }[m] || null;
+}
 // günün hissəsi (almanca, qeyri-rəsmi əlavə)
 export function dayPartDe(t) {
   const h = Math.floor(t / 60);
@@ -122,7 +128,8 @@ export function checkOfficial(text, t) {
 }
 // 2) Qeyri-rəsmi forma
 export function checkInformal(text, t) {
-  const want = informal(t);
+  const alt = informalAlt(t);
+  const want = alt ? `${informal(t)}" və ya "${alt}` : informal(t);
   const n = norm(text);
   if (/\buhr \d+\b/.test(n) || (/\b(0|1[3-9]|2\d)\b/.test(n) && !INFORMAL_WORDS.test(n))) return { ok: false, az: `Bu rəsmi formadır. İndi QEYRİ-RƏSMİ de (1–12 ilə): "${want}".` };
   if (/\b\d+ halb\b/.test(n)) return { ok: false, az: `"halb" saatdan əvvəl gəlir: "${want}".` };
