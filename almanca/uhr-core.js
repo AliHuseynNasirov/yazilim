@@ -44,7 +44,6 @@ export function dayPartDe(t) {
 // ---------- azərbaycanca təsvir ("axşam yeddinin yarısı") ----------
 const AZ = ['', 'bir', 'iki', 'üç', 'dörd', 'beş', 'altı', 'yeddi', 'səkkiz', 'doqquz', 'on', 'on bir', 'on iki'];
 const AZ_GEN = ['', 'birin', 'ikinin', 'üçün', 'dördün', 'beşin', 'altının', 'yeddinin', 'səkkizin', 'doqquzun', 'onun', 'on birin', 'on ikinin'];
-const AZ_ABL = ['', 'birdən', 'ikidən', 'üçdən', 'dörddən', 'beşdən', 'altıdan', 'yeddidən', 'səkkizdən', 'doqquzdan', 'ondan', 'on birdən', 'on ikidən'];
 const AZ_DAT = ['', 'birə', 'ikiyə', 'üçə', 'dördə', 'beşə', 'altıya', 'yeddiyə', 'səkkizə', 'doqquza', 'ona', 'on birə', 'on ikiyə'];
 const AZ_MIN = { 5: 'beş', 10: 'on', 15: 'on beş', 20: 'iyirmi', 25: 'iyirmi beş' };
 export function dayPartAz(t) {
@@ -57,7 +56,8 @@ export function azDescribe(t) {
   const p = dayPartAz(t);
   if (m === 0) return `${p} saat ${AZ[H]}`;
   if (m === 30) return `${p} ${AZ_GEN[N]} yarısı`;
-  if (m < 30) return `${p} ${AZ_ABL[H]} ${AZ_MIN[m]} dəqiqə keçir`;
+  // bizdəki kimi: növbəti saata görə — 20:25 = doqquza iyirmi beş dəqiqə işləyir (20:30 = doqquzun yarısı)
+  if (m < 30) return `${p} ${AZ_DAT[N]} ${AZ_MIN[m]} dəqiqə işləyir`;
   return `${p} ${AZ_DAT[N]} ${AZ_MIN[60 - m]} dəqiqə qalır`;
 }
 
