@@ -7,7 +7,7 @@
 import { LiveSession } from './live.js';
 import { plausibleTranscript } from './checker.js';
 import { correctionRules } from './prompt.js';
-import { ALL_TIMES, hhmm, official, informal, informalAlt, dayPartDe, azDescribe, checkOfficial, checkInformal, takeTimes, kinds } from './uhr-core.js';
+import { ALL_TIMES, hhmm, official, informal, informalAlt, dayPartDe, dayPartAz, azDescribe, checkOfficial, checkInformal, takeTimes, kinds } from './uhr-core.js';
 import { dlog, showLogOverlay } from './log.js';
 
 const LANG = { az: 'Azerbaijani', tr: 'Turkish', de: 'very simple German' };
@@ -175,8 +175,8 @@ export function renderUhr(ctx) {
     const showClock = kind() === 'digit' || st.phase === 'inf';
     const ex1 = official(t), ex2 = `${informal(t)} (${dayPartDe(t)})`;
     box.innerHTML = `<div class="uh-q">
-        ${showClock ? `<div class="uh-face-wrap">${clockSvg(t)}<b class="uh-digit">${hhmm(t)}</b></div>` : '<div class="uh-face-wrap uh-hidden"><span>❓</span></div>'}
-        <div class="uh-qt">${kind() === 'digit' ? '<small>Saat neçədir?</small><b>Wie spät ist es?</b>' : `<small>Bu saat almanca necə deyilir?</small><b>${esc(azDescribe(t))}</b>`}</div>
+        ${showClock ? `<div class="uh-face-wrap">${clockSvg(t)}</div>` : '<div class="uh-face-wrap uh-hidden"><span>❓</span></div>'}
+        <div class="uh-qt">${kind() === 'digit' ? `<b class="uh-part">${esc(dayPartAz(t))}</b>` : `<small>Bu saat almanca necə deyilir?</small><b>${esc(azDescribe(t))}</b>`}</div>
       </div>
       <div class="uh-steps"><span class="${st.phase === 'off' ? 'cur' : 'done'}">1️⃣ Rəsmi ${st.phase === 'inf' ? '✅' : ''}</span><span class="${st.phase === 'inf' ? 'cur' : ''}">2️⃣ Qeyri-rəsmi</span></div>
       <div class="uh-btns"><button type="button" id="uhHint">💡 Cavab</button></div>

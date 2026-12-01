@@ -791,3 +791,4 @@ main.kn { padding-bottom: 40px; }
 .uh-rule summary { font-weight: 700; cursor: pointer; }
 .uh-rule table { width: 100%; border-collapse: collapse; margin: 6px 0 2px; }
 .uh-rule th, .uh-rule td { border: 1px solid var(--line); padding: 3px 5px; text-align: left; }
+.uh-qt b.uh-part { font-size: 30px; text-transform: capitalize; }
