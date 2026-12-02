@@ -1145,6 +1145,50 @@ export const CATEGORIES = [
           ['morgens / abends / nachts', 'səhər / axşam / gecə'],
         ],
       },
+      {
+        id: 'saat-hoeren',
+        title: '👂 Saatı dinlə və yaz (rəsmi / qeyri-rəsmi)',
+        situation:
+          'Dinləmə: müəllim saatı almanca deyir — bəzən rəsmi ("Es ist zwanzig Uhr."), bəzən qeyri-rəsmi ("Es ist halb zehn morgens."). Sən eşitdiyini rəqəmlə yazırsan: 20:00, 09:30. Tətbiq yoxlayır: səhv olsa, ipucu verib saatı yenə deyir; ikinci səhvdə düzgün cavabı göstərir. Hər dərsdə 10 saat, təkrarsız — günün bütün saatları (5 dəqiqə addımla) eşidiləndən sonra yenidən başlayır.',
+        hoeren: true,
+        lines: [
+          ['A', 'Es ist zwanzig Uhr.', '→ 20:00'],
+          ['A', 'Es ist halb zehn morgens.', '→ 09:30'],
+          ['A', 'Es ist Viertel vor drei nachmittags.', '→ 14:45'],
+          ['A', 'Es ist dreiundzwanzig Uhr zehn.', '→ 23:10'],
+        ],
+        rule: {
+          title: 'Saatı eşidib başa düşmək',
+          focus: 'Listening comprehension of official (24 h) and informal (12 h + morgens/abends …) times; writing them in digits.',
+          text: [
+            '<b>Rəsmi</b>: <i>zwanzig Uhr</i> = 20:00 · <i>neun Uhr dreißig</i> = 09:30 · <i>dreiundzwanzig Uhr zehn</i> = 23:10.',
+            '<b>Qeyri-rəsmi</b> + günün hissəsi: <i>halb zehn morgens</i> = 09:30 · <i>halb zehn abends</i> = 21:30.',
+            '<b>halb</b> — növbəti saatın yarısı: <i>halb zehn</i> = 9:30. <b>Viertel nach</b> = :15, <b>Viertel vor</b> = :45.',
+            '<i>nachmittags, abends</i> və (gecə yarısından əvvəl) <i>nachts</i> → 24 saatla yaz: <i>Viertel vor drei nachmittags</i> = 14:45.',
+          ],
+          tables: [
+            {
+              head: ['eşidirsən', 'yazırsan'],
+              rows: [
+                ['zwanzig Uhr', '20:00'],
+                ['halb zehn morgens', '09:30'],
+                ['halb zehn abends', '21:30'],
+                ['Viertel vor drei nachmittags', '14:45'],
+                ['fünf nach acht abends', '20:05'],
+              ],
+            },
+          ],
+          tips: ['Tez-tez edilən səhvlər: ❌ halb zehn = 10:30 → ✅ 9:30 · ❌ "abends" eşidib 08:30 yazmaq → ✅ 20:30'],
+        },
+        vocab: [
+          ['morgens', 'səhər'],
+          ['vormittags', 'günortadan əvvəl'],
+          ['mittags', 'günorta'],
+          ['nachmittags', 'günortadan sonra'],
+          ['abends', 'axşam'],
+          ['nachts', 'gecə'],
+        ],
+      },
     ],
   },
   {

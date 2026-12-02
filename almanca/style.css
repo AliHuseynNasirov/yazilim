@@ -792,3 +792,21 @@ main.kn { padding-bottom: 40px; }
 .uh-rule table { width: 100%; border-collapse: collapse; margin: 6px 0 2px; }
 .uh-rule th, .uh-rule td { border: 1px solid var(--line); padding: 3px 5px; text-align: left; }
 .uh-qt b.uh-part { font-size: 30px; text-transform: capitalize; }
+
+/* ---------- Saatı dinlə və yaz ---------- */
+.hr { gap: 8px; }
+.hr-card { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(135deg, #fff4e5, #fff); border: 2px solid #ffa726; border-radius: 16px; padding: 12px; }
+.hr-ear { font-size: 46px; line-height: 1; animation: waBounce 2.4s ease-in-out infinite; }
+.hr-qt { flex: 1; display: flex; flex-direction: column; }
+.hr-qt small { color: var(--muted); font-size: 13px; }
+.hr-qt b { font-size: 22px; }
+.hr-btns { display: flex; gap: 6px; width: 100%; }
+.hr-btns button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 10px; font: inherit; font-size: 14px; }
+.hr-log { display: flex; flex-direction: column; gap: 4px; }
+.hr-row { display: flex; flex-direction: column; border-radius: 10px; padding: 5px 10px; font-size: 14px; }
+.hr-row.ok { background: #e9f7ef; }
+.hr-row.bad { background: #fdeceb; }
+.hr-row small { color: var(--muted); font-size: 12px; }
+.hr-form { display: flex; gap: 8px; }
+.hr-form input { flex: 1; font: 700 24px ui-monospace, 'SF Mono', Menlo, monospace; text-align: center; letter-spacing: 2px; padding: 10px; border-radius: 12px; border: 2px solid var(--line); }
+.hr-form .btn { flex: none; }
