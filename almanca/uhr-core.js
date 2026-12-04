@@ -20,7 +20,7 @@ export function informal(t) {
   const h = Math.floor(t / 60), m = t % 60;
   const H = hourWord(h12(h)), N = hourWord(h12(h + 1));
   switch (m) {
-    case 0: return `${H} Uhr`;
+    case 0: return H === 'eins' ? 'ein Uhr' : `${H} Uhr`; // 13:00 = ein Uhr ("eins Uhr" deyilmir)
     case 15: return `Viertel nach ${H}`;
     case 25: return `fünf vor halb ${N}`;
     case 30: return `halb ${N}`;
