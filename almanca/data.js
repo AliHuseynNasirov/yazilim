@@ -1920,6 +1920,55 @@ export const CATEGORIES = [
         },
         vocab: [["Was machst du gern?", "Nə etməyi xoşlayırsan?"], ["Ich kann …", "… bacarıram"], ["Ski fahren", "xizək sürmək"], ["schwimmen", "üzmək"], ["Ich war …", "… idim"], ["Ich hatte …", "… var idi"], ["am Wochenende", "həftə sonu"]],
       },
+      {
+        id: 'kitab-vier',
+        title: '🔴🔵 Vier gewinnt (Plateau 1)',
+        situation:
+          'Kitabın Plateau 1 oyunu: 6×5 lövhədə 30 tapşırıq (hərf-hərf demək, suallar, telefon nömrəsi, kafedə, ölkələr, fellər…). Sən (🔴) və müəllim (🔵) növbə ilə xana seçirsiniz. Sən tapşırığı səslə həll edirsən — birinci cəhddə düzdürsə sikkə qoyulur. Müəllim də cavab verir, amma bəzən səhv edir — sən "Düzdür / Səhvdir" deyirsən. Dörd sikkə → , ↓ və ya ↘ — qalib! Kimin başlayacağı təsadüfi seçilir.',
+        vier: true,
+        lines: [
+          ['A', 'Ich nehme Feld 17: Konjugieren Sie sprechen.', '17-ci xananı götürürəm: "sprechen" felini şəxslərə görə dəyiş.'],
+          ['B', 'Ich spreche, du sprichst, er spricht, wir sprechen, ihr sprecht, sie sprechen.', ''],
+          ['A', 'Richtig! Dein Punkt.', 'Düzdür! Sikkə sənindir.'],
+          ['A', 'Ich nehme Feld 3: Ich habe, du habst …', ''],
+          ['B', 'Falsch! Du hast, er hat.', 'Səhvdir! du hast, er hat.'],
+        ],
+        rule: {
+          title: 'Vier gewinnt: qaydalar',
+          focus: 'Plateau 1 review game: spelling, W-questions, phone numbers, greetings, café phrases, countries and languages, conjugation of sprechen and haben, singular/plural, opinions.',
+          text: [
+            'Növbə ilə boş xana seçirsiniz və tapşırığı həll edirsiniz.',
+            '🔴 Sənin cavabın <b>birinci cəhddə</b> düzdürsə — sikkə. Səhv olsa, müəllim izah edir, sən düzgün təkrar edirsən, amma xana boş qalır.',
+            '🔵 Müəllim bəzən qəsdən səhv edir: <b>"Richtig!"</b> və ya <b>"Falsch!"</b> de (və ya düyməyə bas). Müəllimin sikkəsi yalnız cavabı düz olanda qoyulur.',
+            'Dörd sikkə bir xətdə: <b>→</b> (üfüqi), <b>↓</b> (şaquli) və ya <b>↘</b> (çəp) — qalib!',
+          ],
+          tables: [
+            {
+              head: ['', 'sprechen', 'haben'],
+              rows: [
+                ['ich', 'spreche', 'habe'],
+                ['du', 'sprichst', 'hast'],
+                ['er/sie/es', 'spricht', 'hat'],
+                ['wir', 'sprechen', 'haben'],
+                ['ihr', 'sprecht', 'habt'],
+                ['sie/Sie', 'sprechen', 'haben'],
+              ],
+            },
+          ],
+          tips: ['Tez-tez edilən səhvlər: ❌ du sprechst → ✅ du sprichst · ❌ du habst → ✅ du hast · ❌ Woher wohnen Sie? → ✅ Wo wohnen Sie? · ❌ Das ist vegetarisch? → ✅ Ist das vegetarisch?'],
+        },
+        vocab: [
+          ['Vier gewinnt', 'Dördü qazanır (oyun)'],
+          ['die Münze', 'sikkə'],
+          ['das Feld', 'xana'],
+          ['buchstabieren', 'hərf-hərf demək'],
+          ['ergänzen', 'tamamlamaq'],
+          ['zuordnen', 'uyğunlaşdırmaq'],
+          ['konjugieren', 'feli şəxslərə görə dəyişmək'],
+          ['Richtig! / Falsch!', 'Düzdür! / Səhvdir!'],
+          ['gewinnen — Gewonnen!', 'qazanmaq — Qazandın!'],
+        ],
+      },
     ],
   },
   {

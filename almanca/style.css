@@ -810,3 +810,41 @@ main.kn { padding-bottom: 40px; }
 .hr-form { display: flex; gap: 8px; }
 .hr-form input { flex: 1; font: 700 24px ui-monospace, 'SF Mono', Menlo, monospace; text-align: center; letter-spacing: 2px; padding: 10px; border-radius: 12px; border: 2px solid var(--line); }
 .hr-form .btn { flex: none; }
+
+/* ---------- Vier gewinnt ---------- */
+.vg { gap: 6px; }
+.vg-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.vg-rb { margin-bottom: 0; }
+.vg-mid { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.vg-mid .chat { flex: none; overflow: visible; }
+.vg-board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; background: #c8d6ea; border-radius: 12px; padding: 4px; }
+.vg-cell { position: relative; min-height: 64px; border: 0; border-radius: 7px; background: #fff; padding: 3px 3px 2px; text-align: left; font: inherit; display: flex; flex-direction: column; overflow: hidden; }
+.vg-cell.dark { background: #e3ebf7; }
+.vg-cell small { font-size: 9px; font-weight: 800; color: #5c6e8c; }
+.vg-cell span { font-size: 8.6px; line-height: 1.15; color: #34405a; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.vg-cell.pickable { cursor: pointer; box-shadow: inset 0 0 0 2px #e0262b33; }
+.vg-cell.pickable:active { transform: scale(.96); }
+.vg-cell.cur { box-shadow: inset 0 0 0 3px #ffb300; }
+.vg-cell.win { box-shadow: inset 0 0 0 3px #43a047; animation: vgPulse 1s ease-in-out infinite; }
+@keyframes vgPulse { 50% { transform: scale(1.05); } }
+.vg-coin { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 30px; background: rgba(255,255,255,.55); animation: vgDrop .45s cubic-bezier(.3,1.5,.5,1); }
+@keyframes vgDrop { from { transform: translateY(-40px) scale(.4); opacity: 0; } }
+.vg-card .vg-hint { background: #eef1fb; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+.vg-card .vg-hint small { display: block; color: var(--muted); }
+.vg-task { display: flex; flex-direction: column; gap: 3px; background: #fff5f5; border: 2px solid #e57373; border-radius: 14px; padding: 8px 12px; }
+.vg-task.t { background: #f2f7ff; border-color: #64b5f6; }
+.vg-task small { font-size: 12px; color: var(--muted); }
+.vg-task b { font-size: 16px; }
+.vg-task span { font-size: 13.5px; }
+.vg-tans { font-weight: 700; color: #1b4d8a; }
+.vg-ex { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.vg-ex button { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 2px 10px; font: inherit; font-size: 13px; flex: none; }
+.vg-ex i { display: none; color: #1b4d8a; }
+.vg-ex.show i { display: inline; }
+.vg-note { color: #a3261e !important; }
+.vg-judge { display: flex; gap: 8px; margin-top: 4px; }
+.vg-judge .btn { flex: 1; }
+.vg-done { background: #fff8d6; border: 1px solid #f2d46b; border-radius: 12px; padding: 10px 12px; text-align: center; font-size: 14px; }
+.vg-cell:disabled { opacity: 1; color: inherit; }
+.vg-cell.has-L, .vg-cell.has-T { background: #fff; }
+.vg-cell .vg-coin { background: rgba(255,255,255,.25); font-size: 34px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
