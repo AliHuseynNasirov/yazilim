@@ -119,10 +119,12 @@ const SLOT_TIMES = [8 * 60 + 30, 9 * 60 + 10, 10 * 60 + 30, 11 * 60 + 15, 12 * 6
 
 export function newLesson(rnd = Math.random) {
   // 1) günün hissələri — hər birindən bir saat
-  const tz = shuffle(PARTS, rnd).map((p) => {
+  // 6 sualın yarısı rəsmi ("Es ist zehn Uhr fünfzehn"), yarısı qeyri-rəsmi ("Es ist Viertel nach zehn") saatla
+  const styles = shuffle(['off', 'off', 'off', 'inf', 'inf', 'inf'], rnd);
+  const tz = shuffle(PARTS, rnd).map((p, i) => {
     const span = (p.to - p.from + 1440) % 1440;
     const t = (p.from + 30 + Math.floor(rnd() * Math.max(1, span / 5 - 12)) * 5) % 1440;
-    return { kind: 'tz', t };
+    return { kind: 'tz', t, style: styles[i] };
   });
   // 2) zənglər: müştəri / ofis növbə ilə
   const calls = [];
@@ -167,7 +169,7 @@ function greetCheck(text, t) {
 }
 // müəllimin ilk sözü (null — şagird başlayır)
 export function opening(it) {
-  if (it.kind === 'tz') return `Es ist ${official(it.t)}. Welche Tageszeit ist das? Und wie grüßt man?`;
+  if (it.kind === 'tz') return `Es ist ${it.style === 'inf' ? informal(it.t) : official(it.t)}. Welche Tageszeit ist das? Und wie grüßt man?`;
   if (it.kind === 'cust') return `Friseur Haareszeiten, ${greetOf(it.now).replace('Guten', 'guten')}.`;
   return 'Ring, ring!';
 }
