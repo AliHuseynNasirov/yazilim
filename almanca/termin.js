@@ -113,6 +113,26 @@ export function renderTermin(ctx) {
     scroll();
   }
   const sys = (t) => addLine('sys', t);
+  // Eşitməyəndə: müəllimin mesajına toxun — yenidən səslənsin (neçə dəfə bassan, o qədər)
+  chat.addEventListener('click', (e) => {
+    const el = e.target.closest('.msg.ai');
+    if (!el) return;
+    const text = el.textContent.trim();
+    if (!text) return;
+    el.classList.remove('tap');
+    void el.offsetWidth;
+    el.classList.add('tap');
+    dlog.add('təkrar', text);
+    if (session && session.ready) {
+      session.sendText(`[App] The learner tapped your message to hear it again. Repeat it slowly and clearly, exactly: "${text.replace(/"/g, "'")}" Say nothing else, do not call any function. Then end your turn and wait.`);
+    } else if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE';
+      u.rate = 0.85;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    }
+  });
   function addText(role, text) {
     if (!last || last.role !== role || !last.open) {
       const el = document.createElement('div');
