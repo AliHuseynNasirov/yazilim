@@ -1920,6 +1920,14 @@ export const CATEGORIES = [
         },
         vocab: [["Was machst du gern?", "Nə etməyi xoşlayırsan?"], ["Ich kann …", "… bacarıram"], ["Ski fahren", "xizək sürmək"], ["schwimmen", "üzmək"], ["Ich war …", "… idim"], ["Ich hatte …", "… var idi"], ["am Wochenende", "həftə sonu"]],
       },
+
+    ],
+  },
+  {
+    id: 'oyunlar',
+    icon: '🎲',
+    title: 'Oyunlar',
+    dialogs: [
       {
         id: 'kitab-vier',
         title: '🔴🔵 Vier gewinnt (Plateau 1)',
