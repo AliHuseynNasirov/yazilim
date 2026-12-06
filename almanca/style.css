@@ -882,7 +882,8 @@ main.kn { padding-bottom: 40px; }
 .tm-parts table { width: 100%; border-collapse: collapse; margin-top: 4px; }
 .tm-parts td { border-bottom: 1px dotted var(--line); padding: 2px 4px; }
 .tm-done { text-align: center; }
-.tm-chat .msg.ai { cursor: pointer; position: relative; padding-right: 30px; }
-.tm-chat .msg.ai::after { content: '🔊'; position: absolute; right: 8px; bottom: 6px; font-size: 13px; opacity: .55; }
+.tm-chat .msg.ai { cursor: pointer; position: relative; }
+.tm-chat .msg.ai .tx { display: block; }
+.tm-chat .msg.ai .tm-say { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; border: 1px solid #c7d2e8; background: #eef3ff; color: #1b4d8a; border-radius: 99px; padding: 4px 12px; font: inherit; font-size: 14px; font-weight: 700; }
 .tm-chat .msg.ai.tap { animation: tmTap .5s ease; }
 @keyframes tmTap { 40% { background: #fff4d6; transform: scale(1.02); } }

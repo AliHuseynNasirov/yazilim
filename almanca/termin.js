@@ -117,7 +117,7 @@ export function renderTermin(ctx) {
   chat.addEventListener('click', (e) => {
     const el = e.target.closest('.msg.ai');
     if (!el) return;
-    const text = el.textContent.trim();
+    const text = (el.querySelector('.tx') || el).textContent.trim();
     if (!text) return;
     el.classList.remove('tap');
     void el.offsetWidth;
@@ -137,11 +137,16 @@ export function renderTermin(ctx) {
     if (!last || last.role !== role || !last.open) {
       const el = document.createElement('div');
       el.className = `msg ${role}`;
+      // müəllimin mesajı: mətn + aydın görünən "Yenə dinlə" düyməsi
+      if (role === 'ai') el.innerHTML = '<span class="tx"></span><button type="button" class="tm-say">🔊 Yenə dinlə</button>';
       chat.appendChild(el);
       last = { role, el, open: true, raw: '' };
     }
     last.raw += text;
-    last.el.textContent = role === 'user' && !plausibleTranscript(last.raw) ? '🎙️ (səsin yazıya çevrilmədi — müəllim səsini eşidir)' : last.raw;
+    const shown = role === 'user' && !plausibleTranscript(last.raw) ? '🎙️ (səsin yazıya çevrilmədi — müəllim səsini eşidir)' : last.raw;
+    const tx = last.el.querySelector('.tx');
+    if (tx) tx.textContent = shown;
+    else last.el.textContent = shown;
     scroll();
   }
 
