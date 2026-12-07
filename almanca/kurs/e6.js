@@ -320,7 +320,7 @@ export default {
     wr('Bir şəhərdə olduğunu yaz: harada idin və necə idi. (Ich war in … Das war …)', [{ l: 'Ich war in …', a: ['ich war', 'war ich', 'wir waren'] }, { l: 'Das war … / … war toll', a: [' war '] }], 'Ich war in Istanbul. Das war total schön!'),
     wr('Yolu izah et: düz get, sonra sola dön. (Sie gehen …)', [{ l: 'geradeaus', a: ['geradeaus'] }, { l: 'links', a: ['links'] }], 'Sie gehen hier geradeaus und biegen dann links ab.'),
   ],
-  speaking: ['yol-1', 'kitab-6', 'yol-berlin', 'yol-fahrrad', 'yol-verkehr'],
+  speaking: ['yol-1', 'kitab-6', 'yol-berlin', 'yol-fahrrad', 'yol-verkehr', 'yol-oft'],
   phon: {
     title: '[ts] səsi: z, tz, ts',
     html: [

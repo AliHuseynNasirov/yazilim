@@ -1575,6 +1575,59 @@ export const CATEGORIES = [
           ['ich fahre mit …', '… ilə gedirəm'],
         ],
       },
+      {
+        id: 'yol-oft',
+        title: '🛴 Wie oft? nie · manchmal · oft · immer',
+        situation:
+          'Kitabın 6-cı bölməsi ("Verkehrsmittel b"): Wie oft nutzen Sie die Verkehrsmittel? Şkala: − nie · manchmal · oft · immer +. Nəqliyyat: der Bus, die U-Bahn, die S-Bahn, das Motorrad, der E-Roller, das Fahrrad. Hər birində əvvəl müəllim soruşur — "Wie oft fährst du mit dem Bus?" — sən öz cavabını verirsən: "Ich fahre oft mit dem Bus." Sonra sən soruşursan: "Und du? Wie oft fährst du mit dem Bus?" — müəllim cavab verir.',
+        oft: true,
+        lines: [
+          ['A', 'Ich fahre immer mit der U-Bahn zur Arbeit. Und du?', 'Mən işə həmişə metro ilə gedirəm. Bəs sən?'],
+          ['B', 'Ich fahre immer mit dem Fahrrad zur Arbeit. Ich fahre nie mit der U-Bahn.', 'Mən işə həmişə velosipedlə gedirəm. Metro ilə heç vaxt getmirəm.'],
+          ['A', 'Wie oft fährst du mit dem Bus?', 'Avtobusla nə qədər tez-tez gedirsən?'],
+          ['B', 'Ich fahre manchmal mit dem Bus.', 'Bəzən avtobusla gedirəm.'],
+        ],
+        rule: {
+          title: 'Wie oft? — nie, manchmal, oft, immer',
+          focus: 'Frequency adverbs nie / manchmal / oft / immer after the verb ("Ich fahre oft mit dem Bus"), or first with inversion ("Manchmal fahre ich …"); "mit" + dative (mit dem Bus/Motorrad/E-Roller/Fahrrad, mit der U-Bahn/S-Bahn); question "Wie oft fährst du …?" / "Und du?".',
+          text: [
+            'Tezlik: <b>nie</b> (heç vaxt) · <b>manchmal</b> (bəzən) · <b>oft</b> (tez-tez) · <b>immer</b> (həmişə).',
+            'Tezlik sözü feldən sonra gəlir: <i>Ich fahre <b>oft</b> mit dem Bus.</i> · <i>Ich fahre <b>nie</b> mit dem Motorrad.</i>',
+            'Əvvələ qoysan, fel ikinci yerdə qalır: <i><b>Manchmal fahre ich</b> mit der S-Bahn.</i>',
+            '<b>mit</b> + Dativ: der/das → <b>dem</b> (mit dem Bus, mit dem E-Roller, mit dem Motorrad, mit dem Fahrrad), die → <b>der</b> (mit der U-Bahn, mit der S-Bahn).',
+            'Sual: <i><b>Wie oft fährst du</b> mit dem Bus?</i> · qısa: <i>Und du?</i>',
+          ],
+          tables: [
+            {
+              head: ['−', '', '', '+'],
+              rows: [['nie', 'manchmal', 'oft', 'immer']],
+            },
+            {
+              head: ['Nominativ', 'mit + Dativ'],
+              rows: [
+                ['der Bus', 'mit dem Bus'],
+                ['der E-Roller', 'mit dem E-Roller'],
+                ['das Motorrad', 'mit dem Motorrad'],
+                ['das Fahrrad', 'mit dem Fahrrad'],
+                ['die U-Bahn', 'mit der U-Bahn'],
+                ['die S-Bahn', 'mit der S-Bahn'],
+              ],
+            },
+          ],
+          tips: ['Tez-tez edilən səhvlər: ❌ Manchmal ich fahre → ✅ Manchmal fahre ich · ❌ Ich fahre nicht mit dem Bus (heç vaxt mənasında) → ✅ Ich fahre nie mit dem Bus · ❌ mit der E-Roller → ✅ mit dem E-Roller'],
+        },
+        vocab: [
+          ['Wie oft?', 'Nə qədər tez-tez?'],
+          ['nie', 'heç vaxt'],
+          ['manchmal', 'bəzən'],
+          ['oft', 'tez-tez'],
+          ['immer', 'həmişə'],
+          ['nutzen', 'istifadə etmək'],
+          ['das Motorrad', 'motosiklet'],
+          ['der E-Roller', 'elektrik samokat'],
+          ['Und du?', 'Bəs sən?'],
+        ],
+      },
     ],
   },
   {

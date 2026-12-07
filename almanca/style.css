@@ -960,3 +960,10 @@ main.kn { padding-bottom: 40px; }
 .vk-row span:first-child { font-weight: 700; color: #6b4f2a; }
 .vk-row i { font-style: normal; text-align: right; }
 .vk-row.cur { background: #fff3c4; outline: 2px solid #f0c040; }
+
+/* Wie oft? — tezlik şkalası */
+.of-scale { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; font-size: 12px; }
+.of-scale span { font-weight: 800; color: #6b4f2a; }
+.of-table .vk-row { grid-template-columns: 28px 1fr 74px 74px; }
+.of-table .of-head { font-size: 11px; color: #6b4f2a; padding-top: 0; padding-bottom: 0; }
+.of-table .of-e { font-size: 18px; }
