@@ -1417,6 +1417,55 @@ export const CATEGORIES = [
           ['es gibt', 'var'],
         ],
       },
+      {
+        id: 'yol-berlin',
+        title: '🏛️ Berlin: Wie findest du den …? (görməli yerlər)',
+        situation:
+          'Kitabın 6-cı bölməsi, "Sehenswürdigkeiten in Berlin": die Kuppel im Reichstag, der Potsdamer Platz, die Weltzeituhr, die Museumsinsel, der Fernsehturm, der Checkpoint Charlie. Müəllim sıra ilə soruşur: "Wie findest du den Potsdamer Platz?" — sən cavab verirsən: "Ich finde den Potsdamer Platz super." Sonra sən eyni sualı soruşursan, müəllim (Johanna kimi) cavab verir. Qiymətlər: 👍 o.k. · 👍👍 super / toll · 👍👍👍 total toll / absolut klasse.',
+        berlin: true,
+        lines: [
+          ['A', 'Wie findest du den Potsdamer Platz?', 'Potsdam meydanını necə hesab edirsən? (Necə bilirsən?)'],
+          ['B', 'Ich finde den Potsdamer Platz super.', 'Potsdam meydanını əla hesab edirəm.'],
+          ['B', 'Und du? Wie findest du den Potsdamer Platz?', 'Bəs sən? Potsdam meydanını necə hesab edirsən?'],
+          ['A', 'Ich finde ihn o.k.', 'Məncə, normaldır.'],
+          ['A', 'Wie findest du die Kuppel im Reichstag?', 'Reyxstaqın günbəzini necə hesab edirsən?'],
+          ['B', 'Ich finde die Kuppel im Reichstag total toll!', 'Reyxstaqın günbəzi tamamilə əladır!'],
+        ],
+        rule: {
+          title: 'Wie findest du den / die / das …? — Ich finde …',
+          focus: 'Asking for and giving opinions about sights with finden + accusative (den/die/das, ihn/sie/es) and the rating words o.k., super, toll, total toll, absolut klasse.',
+          text: [
+            '<b>finden</b> Akkusativ istəyir: <i>Wie findest du <b>den</b> Potsdamer Platz?</i> (der → den) · <i>… <b>die</b> Museumsinsel?</i> · <i>… <b>das</b> Brandenburger Tor?</i>',
+            'Cavab: <i>Ich finde <b>den</b> Fernsehturm super.</i> və ya qısa: <i>Ich finde <b>ihn</b> super.</i> (der → ihn, die → sie, das → es)',
+            'Qiymət: 👍 <i>o.k.</i> · 👍👍 <i>super / toll</i> · 👍👍👍 <i>total toll / absolut klasse</i>',
+            'Soruşmaq: <i>Und du? Wie findest du …?</i> · <i>Wie finden Sie …?</i> (rəsmi)',
+          ],
+          tables: [
+            {
+              head: ['', 'der Platz', 'die Kuppel', 'das Tor'],
+              rows: [
+                ['Wie findest du …?', 'den Platz', 'die Kuppel', 'das Tor'],
+                ['Ich finde …', 'ihn', 'sie', 'es'],
+              ],
+            },
+          ],
+          tips: ['Tez-tez edilən səhvlər: ❌ Wie findest du der Fernsehturm? → ✅ den Fernsehturm · ❌ Ich finde die Fernsehturm toll → ✅ Ich finde den Fernsehturm toll · ❌ Ich findest → ✅ Ich finde'],
+        },
+        vocab: [
+          ['die Sehenswürdigkeit', 'görməli yer'],
+          ['die Kuppel', 'günbəz'],
+          ['der Reichstag', 'Reyxstaq (parlament binası)'],
+          ['der Platz', 'meydan'],
+          ['die Weltzeituhr', 'dünya saatı'],
+          ['der Treffpunkt', 'görüş yeri'],
+          ['die Museumsinsel', 'muzeylər adası'],
+          ['der Fernsehturm', 'televiziya qülləsi'],
+          ['Wie findest du …?', '… necə hesab edirsən?'],
+          ['o.k. / super / toll', 'normal / əla / əla'],
+          ['total toll / absolut klasse', 'tamamilə əla / mükəmməl'],
+          ['modern', 'müasir'],
+        ],
+      },
     ],
   },
   {
