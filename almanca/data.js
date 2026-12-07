@@ -1468,6 +1468,56 @@ export const CATEGORIES = [
           ['modern', 'müasir'],
         ],
       },
+      {
+        id: 'yol-fahrrad',
+        title: '🚲 Mit dem Fahrrad durch Berlin: war / waren',
+        situation:
+          'Kitabın 6-cı bölməsi ("In der Stadt"): Leon turistlərlə velosipedlə Berlini gəzir. Ekranda proqram: 14:00 Alexanderplatz, 14:15 Pergamonmuseum, 14:30 Brandenburger Tor, 14:45 Reichstag, 15:30 Potsdamer Platz, 15:50 Checkpoint Charlie, 16:15 Fernsehturm. Əvvəl müəllim 7 dəfə soruşur — "Wo war die Gruppe um Viertel nach zwei?" — sən proqrama baxıb cavab verirsən: "Um Viertel nach zwei war die Gruppe am Pergamonmuseum." Sonra sən 7 dəfə soruşursan, müəllim cavab verir. Suallar növbə ilə: "die Gruppe" (war) / "die Touristen" (waren).',
+        fahrrad: true,
+        lines: [
+          ['A', 'Wo war die Gruppe um zwei Uhr?', 'Saat ikidə qrup harada idi?'],
+          ['B', 'Die Gruppe war um zwei Uhr auf dem Alexanderplatz.', 'Qrup saat ikidə Aleksandr meydanında idi.'],
+          ['A', 'Wo waren die Touristen um Viertel nach zwei?', 'İkiyə on beş dəqiqə işləyəndə turistlər harada idi?'],
+          ['B', 'Um Viertel nach zwei waren die Touristen am Pergamonmuseum.', 'İkiyə on beş dəqiqə işləyəndə turistlər Perqamon muzeyində idi.'],
+        ],
+        rule: {
+          title: 'Präteritum von sein: war / waren',
+          focus: 'Past tense of sein (war/waren) with singular "die Gruppe" vs plural "die Touristen"; times (um zwei Uhr, um Viertel nach zwei, um halb drei) and places (auf dem Alexanderplatz, am Pergamonmuseum).',
+          text: [
+            '<b>sein</b> keçmiş zamanda: ich <b>war</b>, du warst, er/es/sie <b>war</b>, wir <b>waren</b>, ihr wart, sie/Sie <b>waren</b>.',
+            '<i>die Gruppe</i> — təkdir → <b>war</b>: <i>Die Gruppe war um zwei Uhr auf dem Alexanderplatz.</i>',
+            '<i>die Touristen</i> — cəmdir → <b>waren</b>: <i>Um Viertel nach zwei waren die Touristen am Pergamonmuseum.</i>',
+            'Sual: <i><b>Wo war</b> die Gruppe um halb drei?</i> · <i><b>Wo waren</b> die Touristen um Viertel vor drei?</i>',
+            'Saat əvvəldədirsə, fel ikinci yerdədir: <i>Um halb drei <b>war</b> die Gruppe …</i>',
+          ],
+          tables: [
+            {
+              head: ['', 'sein (indi)', 'sein (keçmiş)'],
+              rows: [
+                ['ich', 'bin', 'war'],
+                ['du', 'bist', 'warst'],
+                ['er/es/sie · die Gruppe', 'ist', 'war'],
+                ['wir', 'sind', 'waren'],
+                ['ihr', 'seid', 'wart'],
+                ['sie/Sie · die Touristen', 'sind', 'waren'],
+              ],
+            },
+          ],
+          tips: ['Tez-tez edilən səhvlər: ❌ die Gruppe waren → ✅ die Gruppe war · ❌ die Touristen war → ✅ die Touristen waren · ❌ Um zwei Uhr die Gruppe war → ✅ Um zwei Uhr war die Gruppe'],
+        },
+        vocab: [
+          ['das Fahrrad / das Rad', 'velosiped'],
+          ['die Gruppe', 'qrup'],
+          ['der Tourist, die Touristen', 'turist'],
+          ['war / waren', 'idi / idilər'],
+          ['der Start / das Ende', 'başlanğıc / son'],
+          ['der Fotostopp', 'şəkil çəkmək üçün dayanacaq'],
+          ['die Pause', 'fasilə'],
+          ['auf dem Alexanderplatz', 'Aleksandr meydanında'],
+          ['am Brandenburger Tor', 'Brandenburq darvazasının yanında'],
+          ['unterwegs', 'yolda, gəzintidə'],
+        ],
+      },
     ],
   },
   {
