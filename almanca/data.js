@@ -1518,6 +1518,63 @@ export const CATEGORIES = [
           ['unterwegs', 'yolda, gəzintidə'],
         ],
       },
+      {
+        id: 'yol-verkehr',
+        title: '🚌 Verkehrsmittel: mit dem Bus zum Deutschkurs',
+        situation:
+          'Kitabın 6-cı bölməsi ("Verkehrsmittel"): Wie kommen Sie zum Deutschkurs / zur …? Cədvəl sıra ilə: Ich fahre mit dem Bus zum Deutschkurs · mit dem Fahrrad zum Sport · mit dem Auto zum Museum · mit der U-Bahn zur Arbeit · mit der S-Bahn zur Universität. Hər sətirdə əvvəl sən soruşursan — "Wie kommst du zum Deutschkurs?" — müəllim cavab verir; sonra müəllim soruşur, sən cavab verirsən: "Ich fahre mit dem Bus zum Deutschkurs." Sonra növbəti sətir.',
+        verkehr: true,
+        lines: [
+          ['A', 'Wie kommst du zum Deutschkurs?', 'Alman dili kursuna necə gedirsən?'],
+          ['B', 'Ich fahre mit dem Bus zum Deutschkurs.', 'Kursa avtobusla gedirəm.'],
+          ['A', 'Wie kommst du zur Arbeit?', 'İşə necə gedirsən?'],
+          ['B', 'Ich fahre mit der U-Bahn zur Arbeit.', 'İşə metro ilə gedirəm.'],
+        ],
+        rule: {
+          title: 'mit + Dativ · zu + Dativ (zum / zur)',
+          focus: 'Means of transport with "mit" + dative (mit dem Bus/Fahrrad/Auto, mit der U-Bahn/S-Bahn) and destinations with "zu" + dative (zum Deutschkurs/Sport/Museum, zur Arbeit/Universität); question "Wie kommst du …?", answer "Ich fahre …".',
+          text: [
+            '<b>mit</b> həmişə Dativ istəyir: der/das → <b>dem</b>, die → <b>der</b>: <i>mit <b>dem</b> Bus, mit <b>dem</b> Fahrrad, mit <b>dem</b> Auto, mit <b>der</b> U-Bahn, mit <b>der</b> S-Bahn</i>.',
+            '<b>zu</b> da Dativ istəyir və artikl ilə birləşir: zu + dem = <b>zum</b>, zu + der = <b>zur</b>: <i>zum Deutschkurs, zum Sport, zum Museum, zur Arbeit, zur Universität</i>.',
+            'Sual: <i><b>Wie kommst du</b> zum Deutschkurs?</i> (rəsmi: <i>Wie kommen Sie …?</i>)',
+            'Cavab: <i><b>Ich fahre</b> mit dem Bus zum Deutschkurs.</i> — əvvəl nə ilə, sonra hara.',
+          ],
+          tables: [
+            {
+              head: ['', 'mit … (nə ilə?)', '', 'zu … (hara?)'],
+              rows: [
+                ['Ich fahre', 'mit dem Bus', '', 'zum Deutschkurs.'],
+                ['', 'mit dem Fahrrad', '', 'zum Sport.'],
+                ['', 'mit dem Auto', '', 'zum Museum.'],
+                ['', 'mit der U-Bahn', '', 'zur Arbeit.'],
+                ['', 'mit der S-Bahn', '', 'zur Universität.'],
+              ],
+            },
+            {
+              head: ['Nominativ', 'mit + Dativ', 'zu + Dativ'],
+              rows: [
+                ['der Bus / der Sport', 'mit dem Bus', 'zum Sport'],
+                ['das Auto / das Museum', 'mit dem Auto', 'zum Museum'],
+                ['die U-Bahn / die Arbeit', 'mit der U-Bahn', 'zur Arbeit'],
+              ],
+            },
+          ],
+          tips: ['Tez-tez edilən səhvlər: ❌ mit der Bus → ✅ mit dem Bus · ❌ mit die U-Bahn → ✅ mit der U-Bahn · ❌ zum Arbeit → ✅ zur Arbeit · ❌ ich fährst → ✅ ich fahre'],
+        },
+        vocab: [
+          ['das Verkehrsmittel', 'nəqliyyat vasitəsi'],
+          ['der Bus', 'avtobus'],
+          ['das Fahrrad', 'velosiped'],
+          ['das Auto', 'maşın'],
+          ['die U-Bahn', 'metro'],
+          ['die S-Bahn', 'şəhərətrafı qatar'],
+          ['der Deutschkurs', 'alman dili kursu'],
+          ['die Arbeit', 'iş'],
+          ['die Universität', 'universitet'],
+          ['Wie kommst du …?', '… necə gedirsən?'],
+          ['ich fahre mit …', '… ilə gedirəm'],
+        ],
+      },
     ],
   },
   {

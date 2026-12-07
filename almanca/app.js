@@ -19,6 +19,7 @@ import { renderVier } from './vier.js';
 import { renderTermin } from './termin.js';
 import { renderBerlin } from './berlin.js';
 import { renderFahrrad } from './fahrrad.js';
+import { renderVerkehr } from './verkehr.js';
 import { renderNummer } from './nummer.js';
 import { kursHomeHtml, renderKurs, KURS_CAT } from './kurs.js';
 import { dlog, showLogOverlay } from './log.js';
@@ -391,7 +392,7 @@ function renderDialog(id) {
         </div>
       </section>
       <div class="sticky-cta">
-        <a class="btn primary big" href="#/practice/${d.id}">${d.scramble ? '🧩 Məşqə başla' : d.numbers ? '🎧 Məşqə başla' : d.wuerfel ? '🎲 Oyuna başla' : d.keinSpiel ? '☕ Oyuna başla' : d.kellner ? '🤵 Oyuna başla' : d.chat ? '💬 Yazışmağa başla' : d.blog ? '🍽️ Səsli dərsə başla' : d.freunde ? '🍽️ Oyuna başla' : d.magst ? '🍽️ Oyuna başla' : d.uhr ? '🕰️ Səsli dərsə başla' : d.hoeren ? '👂 Dinləməyə başla' : d.vier ? '🔴🔵 Oyuna başla' : d.termin ? '📞 Səsli dərsə başla' : d.berlin ? '🏛️ Səsli dərsə başla' : d.fahrrad ? '🚲 Səsli dərsə başla' : '🎙️ Səsli məşqə başla'}</a>
+        <a class="btn primary big" href="#/practice/${d.id}">${d.scramble ? '🧩 Məşqə başla' : d.numbers ? '🎧 Məşqə başla' : d.wuerfel ? '🎲 Oyuna başla' : d.keinSpiel ? '☕ Oyuna başla' : d.kellner ? '🤵 Oyuna başla' : d.chat ? '💬 Yazışmağa başla' : d.blog ? '🍽️ Səsli dərsə başla' : d.freunde ? '🍽️ Oyuna başla' : d.magst ? '🍽️ Oyuna başla' : d.uhr ? '🕰️ Səsli dərsə başla' : d.hoeren ? '👂 Dinləməyə başla' : d.vier ? '🔴🔵 Oyuna başla' : d.termin ? '📞 Səsli dərsə başla' : d.berlin ? '🏛️ Səsli dərsə başla' : d.fahrrad ? '🚲 Səsli dərsə başla' : d.verkehr ? '🚌 Səsli dərsə başla' : '🎙️ Səsli məşqə başla'}</a>
       </div>
     </main>`;
 
@@ -524,6 +525,10 @@ function renderPractice(id) {
       setSession: (x) => (session = x),
       setTimer: (id) => (timerId = id),
     });
+  }
+  // Verkehrsmittel: Wie kommst du zum …? — Ich fahre mit dem … — səsli, ayrıca faylda
+  if (d.verkehr) {
+    return renderVerkehr({ $app, d, cat, store, esc, header, fx, confetti, saveMistake, closeMessage, MODELS, ruleHtml, settings, teardown, setSession: (x) => (session = x), setTimer: (id) => (timerId = id) });
   }
   // Mit dem Fahrrad durch Berlin: war / waren — səsli, ayrıca faylda
   if (d.fahrrad) {

@@ -952,3 +952,11 @@ main.kn { padding-bottom: 40px; }
 .fr-row i { font-style: normal; text-align: right; }
 .fr-memo { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; font-size: 13px; }
 .fr-memo span { color: #1b4d8a; }
+
+/* Verkehrsmittel — kitabdakı cədvəl */
+.vk-table { background: #fdf8ef; border: 1px solid #e6d9c2; border-radius: 12px; padding: 6px 8px; font-size: 13px; }
+.vk-h { font-weight: 700; color: #6b4f2a; margin-bottom: 4px; }
+.vk-row { display: grid; grid-template-columns: 62px 1fr 1fr 20px; gap: 4px; align-items: center; padding: 4px; border-radius: 8px; }
+.vk-row span:first-child { font-weight: 700; color: #6b4f2a; }
+.vk-row i { font-style: normal; text-align: right; }
+.vk-row.cur { background: #fff3c4; outline: 2px solid #f0c040; }
