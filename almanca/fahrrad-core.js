@@ -8,9 +8,9 @@ export const STOPS = [
   { t: 14 * 60 + 15, what: 'Fotostopp', pl: 'am Pergamonmuseum', re: /pergamon/, e: '🏛️', az: 'Foto — Perqamon muzeyi' },
   { t: 14 * 60 + 30, what: 'Fotostopp', pl: 'am Brandenburger Tor', re: /brandenburg/, e: '🚪', az: 'Foto — Brandenburq darvazası' },
   { t: 14 * 60 + 45, what: 'Pause', pl: 'am Reichstag', re: /reichstag/, e: '☕', az: 'Fasilə — Reyxstaq' },
-  { t: 15 * 60 + 30, what: 'Fotostopp', pl: 'am Potsdamer Platz', re: /potsdamer/, e: '🏙️', az: 'Foto — Potsdam meydanı' },
-  { t: 15 * 60 + 50, what: 'Fotostopp', pl: 'am Checkpoint Charlie', re: /checkpoint|charlie/, e: '🚧', az: 'Foto — Çekpoint Çarli' },
-  { t: 16 * 60 + 15, what: 'Ende', pl: 'am Fernsehturm', re: /fernseh/, e: '🗼', az: 'Son — Televiziya qülləsi' },
+  { t: 15 * 60 + 30, what: 'Fotostopp', pl: 'am Potsdamer Platz', re: /\bpo(ts|st|s|z)dam+er?\b|\bpotsdam\b/, e: '🏙️', az: 'Foto — Potsdam meydanı' },
+  { t: 15 * 60 + 50, what: 'Fotostopp', pl: 'am Checkpoint Charlie', re: /check ?point|tschekpoint|charlie|tscharli/, e: '🚧', az: 'Foto — Çekpoint Çarli' },
+  { t: 16 * 60 + 15, what: 'Ende', pl: 'am Fernsehturm', re: /fern ?seh/, e: '🗼', az: 'Son — Televiziya qülləsi' },
 ];
 export const SUBJ = {
   gruppe: { de: 'die Gruppe', verb: 'war', re: /\bgruppe\b/ },

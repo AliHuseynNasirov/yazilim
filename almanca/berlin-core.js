@@ -4,12 +4,12 @@
 // Kitabdakı 6 şəkil (sıra ilə). g — cins; akk — Akkusativ ("Wie findest du DEN Potsdamer Platz?"); pron — "Ich finde IHN …"
 // stars — Johanna-nın qiyməti (kitabdakı "Meine Favoriten"); Weltzeituhr siyahıda yoxdur — 2.
 export const PLACES = [
-  { id: 'kuppel', img: 'images/berlin/kuppel.jpg', credit: "Fulvio Spada from Torino, Italy, CC BY-SA 2.0", src: "https://commons.wikimedia.org/wiki/File:The_Reichstag_dome_(11851173483).jpg", n: 'Kuppel im Reichstag', g: 'die', e: '🏛️', az: 'Reyxstaq binasının şüşə günbəzi', note: 'Mein Tipp: die Kuppel im Reichstag', re: /kuppel/, stars: 3 },
-  { id: 'potsdamer', img: 'images/berlin/potsdamer.jpg', credit: "Tuxyso, CC BY-SA 3.0", src: "https://commons.wikimedia.org/wiki/File:Potsdamer-Platz-Hochhaeuser-2015.jpg", n: 'Potsdamer Platz', g: 'der', e: '🏙️', az: 'Potsdam meydanı — çox müasir', note: 'Der Potsdamer Platz: sehr modern!', re: /potsdamer/, stars: 1 },
-  { id: 'weltzeituhr', img: 'images/berlin/weltzeituhr.jpg', credit: "Christian Wolf (www.c-w-design.de), CC BY-SA 3.0 de", src: "https://commons.wikimedia.org/wiki/File:Urania-Weltzeituhr_auf_dem_Alexanderplatz_in_Berlin_2015.jpg", n: 'Weltzeituhr', g: 'die', e: '🕐', az: 'Dünya saatı (Alexanderplatz-da görüş yeri)', note: 'Unser Treffpunkt an der Weltzeituhr', re: /weltzeit/, stars: 2 },
+  { id: 'kuppel', img: 'images/berlin/kuppel.jpg', credit: "Fulvio Spada from Torino, Italy, CC BY-SA 2.0", src: "https://commons.wikimedia.org/wiki/File:The_Reichstag_dome_(11851173483).jpg", n: 'Kuppel im Reichstag', g: 'die', e: '🏛️', az: 'Reyxstaq binasının şüşə günbəzi', note: 'Mein Tipp: die Kuppel im Reichstag', re: /k[uo]p+el/, stars: 3 },
+  { id: 'potsdamer', img: 'images/berlin/potsdamer.jpg', credit: "Tuxyso, CC BY-SA 3.0", src: "https://commons.wikimedia.org/wiki/File:Potsdamer-Platz-Hochhaeuser-2015.jpg", n: 'Potsdamer Platz', g: 'der', e: '🏙️', az: 'Potsdam meydanı — çox müasir', note: 'Der Potsdamer Platz: sehr modern!', re: /\bpo(ts|st|s|z)dam+er?\b|\bpotsdam\b/, stars: 1 },
+  { id: 'weltzeituhr', img: 'images/berlin/weltzeituhr.jpg', credit: "Christian Wolf (www.c-w-design.de), CC BY-SA 3.0 de", src: "https://commons.wikimedia.org/wiki/File:Urania-Weltzeituhr_auf_dem_Alexanderplatz_in_Berlin_2015.jpg", n: 'Weltzeituhr', g: 'die', e: '🕐', az: 'Dünya saatı (Alexanderplatz-da görüş yeri)', note: 'Unser Treffpunkt an der Weltzeituhr', re: /welt ?zeit/, stars: 2 },
   { id: 'museumsinsel', img: 'images/berlin/museumsinsel.jpg', credit: "Diego Delso, CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Museo_Bode,_Berl%C3%ADn,_Alemania,_2016-04-22,_DD_30.jpg", n: 'Museumsinsel', g: 'die', e: '🏛', az: 'Muzeylər adası', note: 'Die Museumsinsel', re: /museum/, stars: 3 },
-  { id: 'fernsehturm', img: 'images/berlin/fernsehturm.jpg', credit: "Arild Vågen, CC BY-SA 3.0", src: "https://commons.wikimedia.org/wiki/File:Berliner_Fernsehturm_November_2013.jpg", n: 'Fernsehturm', g: 'der', e: '🗼', az: 'Televiziya qülləsi (Alexanderplatz)', note: 'Der Fernsehturm am Alexanderplatz', re: /fernseh/, stars: 1 },
-  { id: 'checkpoint', img: 'images/berlin/checkpoint.jpg', credit: "Jorge Franganillo, CC BY 3.0", src: "https://commons.wikimedia.org/wiki/File:Checkpoint_Charlie_-_panoramio_(3).jpg", n: 'Checkpoint Charlie', g: 'der', e: '🚧', az: 'Çekpoint Çarli — keçmiş sərhəd məntəqəsi', note: 'Der Checkpoint Charlie', re: /checkpoint|check point|charlie/, stars: 2 },
+  { id: 'fernsehturm', img: 'images/berlin/fernsehturm.jpg', credit: "Arild Vågen, CC BY-SA 3.0", src: "https://commons.wikimedia.org/wiki/File:Berliner_Fernsehturm_November_2013.jpg", n: 'Fernsehturm', g: 'der', e: '🗼', az: 'Televiziya qülləsi (Alexanderplatz)', note: 'Der Fernsehturm am Alexanderplatz', re: /fern ?seh/, stars: 1 },
+  { id: 'checkpoint', img: 'images/berlin/checkpoint.jpg', credit: "Jorge Franganillo, CC BY 3.0", src: "https://commons.wikimedia.org/wiki/File:Checkpoint_Charlie_-_panoramio_(3).jpg", n: 'Checkpoint Charlie', g: 'der', e: '🚧', az: 'Çekpoint Çarli — keçmiş sərhəd məntəqəsi', note: 'Der Checkpoint Charlie', re: /check ?point|tschekpoint|charlie|tscharli/, stars: 2 },
 ];
 export const AKK = { der: 'den', die: 'die', das: 'das' };
 export const PRON = { der: 'ihn', die: 'sie', das: 'es' };
@@ -40,7 +40,9 @@ export function ratingOf(text) {
   const n = norm(text);
   if (/\b(total|totally|voll) toll\b|\babsolut (klasse|toll|super)\b|\bklasse\b/.test(n)) return 3;
   if (/\b(super|toll)\b/.test(n)) return 2;
-  if (/\b(ok|okay|o k|okey)\b/.test(n)) return 1;
+  if (/\b(ok|okay|o k|okey|oke|okai|o ka|oh ka|ou kei|o kay)\b/.test(n)) return 1;
+  // səs tanıma "o.k." sözünü tez-tez "auch" yazır: cümlənin sonundakı "auch" = o.k.
+  if (/\bauch$/.test(n)) return 1;
   return null;
 }
 const RATE_HELP = 'Kitabdakı sözlərlə qiymət ver: 👍 "o.k." · 👍👍 "super / toll" · 👍👍👍 "total toll / absolut klasse".';
@@ -48,9 +50,13 @@ const RATE_HELP = 'Kitabdakı sözlərlə qiymət ver: 👍 "o.k." · 👍👍 "
 // yer adının qarşısındakı artikl
 function articleBefore(text, p) {
   const n = norm(text);
-  const key = norm(p.n).split(' ')[0];
-  const m = n.match(new RegExp(`\\b(der|die|das|den|dem|ein|eine|einen)\\s+(?:[a-z]+\\s+)?${key}`));
-  return m ? m[1] : null;
+  const hit = p.re.exec(n);
+  if (!hit) return null;
+  const before = n.slice(0, hit.index).trim().split(' ').slice(-2);
+  const ART = ['der', 'die', 'das', 'den', 'dem', 'ein', 'eine', 'einen'];
+  if (ART.includes(before[1])) return before[1];
+  if (ART.includes(before[0])) return before[0]; // arada bir söz ola bilər
+  return null;
 }
 function placeError(text, p) {
   if (p.re.test(norm(text))) return null;
