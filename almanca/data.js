@@ -1439,6 +1439,8 @@ export const CATEGORIES = [
             'Cavab: <i>Ich finde <b>den</b> Fernsehturm super.</i> və ya qısa: <i>Ich finde <b>ihn</b> super.</i> (der → ihn, die → sie, das → es)',
             'Qiymət: 👍 <i>o.k.</i> · 👍👍 <i>super / toll</i> · 👍👍👍 <i>total toll / absolut klasse</i>',
             'Soruşmaq: <i>Und du? Wie findest du …?</i> · <i>Wie finden Sie …?</i> (rəsmi)',
+            'Kitabdakı kimi: hər şəkildə bəyənilər (👍) var — <b>ona baxıb cavab ver</b>: 👍 → o.k., 👍👍 → super / toll, 👍👍👍 → total toll / absolut klasse. Müəllim də eyni qaydada cavab verir.',
+            '<small>📷 Fotolar: Wikimedia Commons — Fulvio Spada (CC BY-SA 2.0), Tuxyso (CC BY-SA 3.0), Christian Wolf (CC BY-SA 3.0 de), Diego Delso (CC BY-SA 4.0), Arild Vågen (CC BY-SA 3.0), Jorge Franganillo (CC BY 3.0).</small>',
           ],
           tables: [
             {

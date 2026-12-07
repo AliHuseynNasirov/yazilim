@@ -6,7 +6,7 @@
 import { LiveSession } from './live.js';
 import { plausibleTranscript } from './checker.js';
 import { correctionRules } from './prompt.js';
-import { PLACES, RATINGS, AKK, PRON, akkOf, thumbs, checkAnswer, checkQuestion, tAsk, tAnswer } from './berlin-core.js';
+import { PLACES, RATINGS, AKK, PRON, akkOf, thumbs, checkAnswer, checkQuestion, tAsk, tAnswer, exAnswer } from './berlin-core.js';
 import { dlog, showLogOverlay } from './log.js';
 
 const LANG = { az: 'Azerbaijani', tr: 'Turkish', de: 'very simple German' };
@@ -146,21 +146,22 @@ export function renderBerlin(ctx) {
     const card = $('#blCard');
     if (st.finished) card.innerHTML = `<div class="bl-done">🏆 <b>Əla! Berlinin 6 görməli yeri haqqında danışdın.</b><br>Düz: ${st.ok} · səhv: ${st.bad}</div>`;
     else
-      card.innerHTML = `<div class="bl-pic">${p.e}</div><div class="bl-info"><small>„${esc(p.note)}“</small><b><i class="mm-g ${p.g}">${p.g}</i> ${esc(p.n)}</b><span>${esc(p.az)}</span>
-        <em>Wie findest du <b>${AKK[p.g]}</b> ${esc(p.n)}? · Ich finde <b>${PRON[p.g]}</b> …</em></div>`;
+      card.innerHTML = `<figure class="bl-photo"><img src="${p.img}" alt="${esc(p.n)}"><span class="bl-th">${thumbs(p.stars)}</span><figcaption>„${esc(p.note)}“</figcaption></figure>
+        <div class="bl-info"><b><i class="mm-g ${p.g}">${p.g}</i> ${esc(p.n)}</b><span>${esc(p.az)}</span>
+        <em>Wie findest du <b>${AKK[p.g]}</b> ${esc(p.n)}? · Ich finde <b>${PRON[p.g]}</b> …</em>
+        <small class="bl-cr">📷 <a href="${p.src}" target="_blank" rel="noopener">${esc(p.credit)}</a> · Wikimedia Commons</small></div>`;
     const box = $('#blTask');
     if (st.finished) box.innerHTML = '';
     else {
-      const [az, ex] = st.phase === 'answer' ? ['Müəllimin sualına cavab ver: fikrini de (o.k. / super / toll / total toll / absolut klasse).', `Ich finde ${akkOf(p)} super.`] : ['İndi sən müəllimdən eyni sualı soruş.', tAsk(p)];
+      const [az, ex] = st.phase === 'answer' ? [`Şəkildəki bəyənilərə bax (${thumbs(p.stars)}) və cavab ver: ${RATINGS[p.stars - 1].show}.`, exAnswer(p)] : ['İndi sən müəllimdən eyni sualı soruş.', tAsk(p)];
       box.innerHTML = `<div class="tm-t">🎤 <b>Sənin növbən:</b> ${esc(az)}</div><div class="tm-ex ${st.tries ? 'show' : ''}"><button type="button" id="blExBtn">💡 Nümunə</button><span>${esc(ex)}</span></div>`;
       $('#blExBtn').addEventListener('click', () => $('#blTask .tm-ex').classList.toggle('show'));
     }
-    // "Meine Favoriten": sənin və müəllimin qiymətləri
-    $('#blFav').innerHTML = `<div class="bl-fh">⭐ Meine Favoriten</div>${PLACES.map((x, k) => {
-      const me = st.mine[x.id];
-      const t = k < st.i || st.finished ? x.stars : 0;
-      return `<div class="bl-fr ${k === st.i && !st.finished ? 'cur' : ''}"><span>${x.e} ${esc(`${x.g} ${x.n}`)}</span><span>${me ? thumbs(me) : '—'}</span><span>${t ? thumbs(t) : '—'}</span></div>`;
-    }).join('')}<div class="bl-fr bl-fl"><span></span><span>sən</span><span>müəllim</span></div>`;
+    // kitabdakı kimi: 6 şəkil + bəyənilər (👍), sıra ilə
+    $('#blFav').innerHTML = `<div class="bl-fh">⭐ Sehenswürdigkeiten in Berlin — Meine Favoriten</div><div class="bl-grid">${PLACES.map((x, k) => {
+      const done = k < st.i || st.finished;
+      return `<figure class="bl-g ${k === st.i && !st.finished ? 'cur' : ''} ${done ? 'done' : ''}"><img src="${x.img}" alt="${esc(x.n)}" loading="lazy"><span class="bl-no">${k + 1}</span>${done ? '<span class="bl-ok">✅</span>' : ''}<figcaption><b>${esc(`${x.g} ${x.n}`)}</b><span>${thumbs(x.stars)}</span></figcaption></figure>`;
+    }).join('')}</div>`;
   }
   paint();
   const rb = $('#blRestart');

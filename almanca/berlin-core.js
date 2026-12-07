@@ -4,12 +4,12 @@
 // Kitabdakı 6 şəkil (sıra ilə). g — cins; akk — Akkusativ ("Wie findest du DEN Potsdamer Platz?"); pron — "Ich finde IHN …"
 // stars — Johanna-nın qiyməti (kitabdakı "Meine Favoriten"); Weltzeituhr siyahıda yoxdur — 2.
 export const PLACES = [
-  { id: 'kuppel', n: 'Kuppel im Reichstag', g: 'die', e: '🏛️', az: 'Reyxstaq binasının şüşə günbəzi', note: 'Mein Tipp: die Kuppel im Reichstag', re: /kuppel/, stars: 3 },
-  { id: 'potsdamer', n: 'Potsdamer Platz', g: 'der', e: '🏙️', az: 'Potsdam meydanı — çox müasir', note: 'Der Potsdamer Platz: sehr modern!', re: /potsdamer/, stars: 1 },
-  { id: 'weltzeituhr', n: 'Weltzeituhr', g: 'die', e: '🕐', az: 'Dünya saatı (Alexanderplatz-da görüş yeri)', note: 'Unser Treffpunkt an der Weltzeituhr', re: /weltzeit/, stars: 2 },
-  { id: 'museumsinsel', n: 'Museumsinsel', g: 'die', e: '🏛', az: 'Muzeylər adası', note: 'Die Museumsinsel', re: /museum/, stars: 3 },
-  { id: 'fernsehturm', n: 'Fernsehturm', g: 'der', e: '🗼', az: 'Televiziya qülləsi (Alexanderplatz)', note: 'Der Fernsehturm am Alexanderplatz', re: /fernseh/, stars: 1 },
-  { id: 'checkpoint', n: 'Checkpoint Charlie', g: 'der', e: '🚧', az: 'Çekpoint Çarli — keçmiş sərhəd məntəqəsi', note: 'Der Checkpoint Charlie', re: /checkpoint|check point|charlie/, stars: 2 },
+  { id: 'kuppel', img: 'images/berlin/kuppel.jpg', credit: "Fulvio Spada from Torino, Italy, CC BY-SA 2.0", src: "https://commons.wikimedia.org/wiki/File:The_Reichstag_dome_(11851173483).jpg", n: 'Kuppel im Reichstag', g: 'die', e: '🏛️', az: 'Reyxstaq binasının şüşə günbəzi', note: 'Mein Tipp: die Kuppel im Reichstag', re: /kuppel/, stars: 3 },
+  { id: 'potsdamer', img: 'images/berlin/potsdamer.jpg', credit: "Tuxyso, CC BY-SA 3.0", src: "https://commons.wikimedia.org/wiki/File:Potsdamer-Platz-Hochhaeuser-2015.jpg", n: 'Potsdamer Platz', g: 'der', e: '🏙️', az: 'Potsdam meydanı — çox müasir', note: 'Der Potsdamer Platz: sehr modern!', re: /potsdamer/, stars: 1 },
+  { id: 'weltzeituhr', img: 'images/berlin/weltzeituhr.jpg', credit: "Christian Wolf (www.c-w-design.de), CC BY-SA 3.0 de", src: "https://commons.wikimedia.org/wiki/File:Urania-Weltzeituhr_auf_dem_Alexanderplatz_in_Berlin_2015.jpg", n: 'Weltzeituhr', g: 'die', e: '🕐', az: 'Dünya saatı (Alexanderplatz-da görüş yeri)', note: 'Unser Treffpunkt an der Weltzeituhr', re: /weltzeit/, stars: 2 },
+  { id: 'museumsinsel', img: 'images/berlin/museumsinsel.jpg', credit: "Diego Delso, CC BY-SA 4.0", src: "https://commons.wikimedia.org/wiki/File:Museo_Bode,_Berl%C3%ADn,_Alemania,_2016-04-22,_DD_30.jpg", n: 'Museumsinsel', g: 'die', e: '🏛', az: 'Muzeylər adası', note: 'Die Museumsinsel', re: /museum/, stars: 3 },
+  { id: 'fernsehturm', img: 'images/berlin/fernsehturm.jpg', credit: "Arild Vågen, CC BY-SA 3.0", src: "https://commons.wikimedia.org/wiki/File:Berliner_Fernsehturm_November_2013.jpg", n: 'Fernsehturm', g: 'der', e: '🗼', az: 'Televiziya qülləsi (Alexanderplatz)', note: 'Der Fernsehturm am Alexanderplatz', re: /fernseh/, stars: 1 },
+  { id: 'checkpoint', img: 'images/berlin/checkpoint.jpg', credit: "Jorge Franganillo, CC BY 3.0", src: "https://commons.wikimedia.org/wiki/File:Checkpoint_Charlie_-_panoramio_(3).jpg", n: 'Checkpoint Charlie', g: 'der', e: '🚧', az: 'Çekpoint Çarli — keçmiş sərhəd məntəqəsi', note: 'Der Checkpoint Charlie', re: /checkpoint|check point|charlie/, stars: 2 },
 ];
 export const AKK = { der: 'den', die: 'die', das: 'das' };
 export const PRON = { der: 'ihn', die: 'sie', das: 'es' };
@@ -76,6 +76,8 @@ export function checkAnswer(text, p) {
   }
   const r = ratingOf(text);
   if (!r) return { ok: false, az: RATE_HELP };
+  // kitabdakı kimi: şəkildəki bəyənilərə (👍) bax və ona uyğun cavab ver
+  if (r !== p.stars) return { ok: false, az: `Şəkildə ${thumbs(p.stars)} var → "${RATINGS[p.stars - 1].show}": "Ich finde ${akkOf(p)} ${RATINGS[p.stars - 1].de[0]}" (${thumbs(r)} yox).` };
   return { ok: true, stars: r };
 }
 // 2) Şagird eyni sualı soruşur: "Wie findest du den Potsdamer Platz?"
@@ -97,6 +99,11 @@ export function checkQuestion(text, p) {
   return { ok: true };
 }
 
+// nümunə cavab (şəkildəki bəyənilərə görə)
+export const exAnswer = (p) => {
+  const w = RATINGS[p.stars - 1].de[0];
+  return `Ich finde ${akkOf(p)} ${w}${w.endsWith('.') ? '' : '.'}`;
+};
 // müəllimin sözləri
 export const tAsk = (p) => `Wie findest du ${akkOf(p)}?`;
 export function tAnswer(p) {
