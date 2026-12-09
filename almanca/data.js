@@ -1628,6 +1628,55 @@ export const CATEGORIES = [
           ['Und du?', 'Bəs sən?'],
         ],
       },
+      {
+        id: 'yol-umsteigen',
+        title: '🚏 Wo steige ich um? Marşrut və dəyişmə',
+        situation:
+          'Kitab, səh. 85, 4c ("Variieren Sie den Dialog"): turist yolu soruşur — "Entschuldigung, können Sie mir helfen? Ich möchte zum Stadtpark." Sən cədvələ (Verbindung 1–4) baxıb izah edirsən: hansı marşrut və nömrə ("Sie fahren mit der U3. Dann fahren Sie mit dem Bus zum Stadtpark."), sonra harada dəyişmək lazımdır ("Sie steigen am Marktplatz um und fahren mit dem Bus 4 weiter."). Hər əlaqədə marşrut nömrəsi, hədəf və dəyişmə yeri cədvələ uyğun dəyişir.',
+        umsteigen: true,
+        lines: [
+          ['A', 'Entschuldigung, können Sie mir helfen? Ich möchte zum Hauptbahnhof.', 'Bağışlayın, mənə kömək edə bilərsiniz? Mərkəzi vağzala getmək istəyirəm.'],
+          ['B', 'Zum Hauptbahnhof? Moment, ich sehe mal nach. Also … Sie fahren mit dem Bus 4. Dann fahren Sie mit der U-Bahn zum Hauptbahnhof.', 'Mərkəzi vağzala? Bir dəqiqə, baxım. Deməli … 4 nömrəli avtobusa minirsiniz. Sonra metro ilə vağzala gedirsiniz.'],
+          ['A', 'Und wo steige ich um?', 'Bəs harada (nəqliyyatı) dəyişim?'],
+          ['B', 'Sie steigen am Theaterplatz um und fahren mit der U2 weiter.', 'Teatr meydanında düşüb U2 ilə davam edirsiniz.'],
+          ['A', 'Vielen Dank!', 'Çox sağ olun!'],
+        ],
+        rule: {
+          title: 'mit dem Bus 4 / mit der U2 · umsteigen · weiterfahren',
+          focus: 'Giving directions formally ("Sie fahren …"): line numbers with "mit" + dative (mit dem Bus 4, mit der U2), destination with zum/zur, separable verbs umsteigen ("Sie steigen am Marktplatz um") and weiterfahren ("… und fahren mit der U2 weiter").',
+          text: [
+            'Marşrut nömrə ilə: <i>mit <b>dem</b> Bus 4</i> (der Bus) · <i>mit <b>der</b> U2</i> (die U-Bahn).',
+            'Hara: <i><b>zum</b> Stadtpark, <b>zum</b> Theater</i> (der/das) · <i><b>zur</b> Goethestraße, <b>zur</b> Universität</i> (die).',
+            '<b>umsteigen</b> (nəqliyyatı dəyişmək) ayrılan feldir: <i>Sie <b>steigen</b> am Marktplatz <b>um</b>.</i> Sual: <i>Wo <b>steige</b> ich <b>um</b>?</i>',
+            '<b>weiterfahren</b> (davam etmək): <i>… und <b>fahren</b> mit der U2 <b>weiter</b>.</i>',
+            'Harada: <i><b>am</b> Marktplatz, <b>am</b> Bahnhof, <b>am</b> Museum</i> (an + dem = am).',
+          ],
+          tables: [
+            {
+              head: ['Verbindung', 'əvvəl', 'dəyişmə yeri', 'sonra', 'hara'],
+              rows: [
+                ['1', 'U3', 'am Marktplatz', 'Bus 4', 'zum Stadtpark'],
+                ['2', 'Bus 100', 'am Bahnhof', 'U4', 'zum Theater'],
+                ['3', 'Bus 5', 'am Stadtpark', 'U1', 'zur Goethestraße'],
+                ['4', 'U2', 'am Museum', 'Bus 18', 'zum Stadtpark'],
+              ],
+            },
+          ],
+          tips: ['Tez-tez edilən səhvlər: ❌ mit die U2 → ✅ mit der U2 · ❌ mit der Bus 4 → ✅ mit dem Bus 4 · ❌ Sie umsteigen am … → ✅ Sie steigen am … um · ❌ zum Goethestraße → ✅ zur Goethestraße'],
+        },
+        vocab: [
+          ['Können Sie mir helfen?', 'Mənə kömək edə bilərsiniz?'],
+          ['Ich sehe mal nach.', 'Bir baxım.'],
+          ['umsteigen', '(nəqliyyatı) dəyişmək, köçmək'],
+          ['weiterfahren', 'yola davam etmək'],
+          ['die Verbindung', 'əlaqə, marşrut'],
+          ['die Linie', 'xətt, marşrut'],
+          ['der Fußweg', 'piyada yol'],
+          ['die Haltestelle', 'dayanacaq'],
+          ['der Hauptbahnhof', 'mərkəzi vağzal'],
+          ['Vielen Dank!', 'Çox sağ olun!'],
+        ],
+      },
     ],
   },
   {

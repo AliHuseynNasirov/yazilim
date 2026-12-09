@@ -967,3 +967,14 @@ main.kn { padding-bottom: 40px; }
 .of-table .vk-row { grid-template-columns: 28px 1fr 74px 74px; }
 .of-table .of-head { font-size: 11px; color: #6b4f2a; padding-top: 0; padding-bottom: 0; }
 .of-table .of-e { font-size: 18px; }
+
+/* Wo steige ich um? — kitabdakı 4 cədvəl */
+.us-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.us-card { background: #fbe9df; border-radius: 10px; padding: 5px 6px; font-size: 11px; border: 2px solid transparent; }
+.us-card.cur { border-color: #f0a040; background: #fff3c4; }
+.us-h { font-weight: 800; font-size: 12px; margin-bottom: 2px; }
+.us-r { display: flex; gap: 6px; align-items: baseline; }
+.us-r i { font-style: normal; font-weight: 700; min-width: 34px; }
+.us-l span { font-weight: 600; }
+.us-u, .us-b { color: #1580c0; }
+.us-m { color: #8a7a70; font-size: 10px; padding-left: 40px; }
