@@ -211,6 +211,18 @@ export function renderKarte(ctx) {
     if (st.phase === 'p2' && !pick) for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) o += `<circle class="mp-node" data-x="${x}" data-y="${y}" cx="${P(x)}" cy="${P(y)}" r="20"/>`;
     return `${o}</svg>`;
   }
+  // xəritə ekrana sığsın, altında söhbət üçün oxunaqlı, sürüşən yer qalsın (söhbət xəritənin üstünə çıxmır)
+  const CHAT_MIN = 120;
+  function fitMap() {
+    const mid = $('.mp-mid');
+    const svg = $('.mp-svg');
+    if (!mid || !svg) return;
+    const avail = mid.clientHeight - $('#blTask').offsetHeight - 12 - CHAT_MIN;
+    const size = Math.max(170, Math.min(mid.clientWidth, avail, 420));
+    svg.style.width = `${size}px`;
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(() => alive() && fitMap()).observe($('.mp-mid'));
+  else window.addEventListener('resize', () => alive() && fitMap());
   let toastT = null;
   const toast = (t) => {
     const el = $('#mpToast');
@@ -220,18 +232,22 @@ export function renderKarte(ctx) {
     toastT = setTimeout(() => el.classList.remove('show'), 1800);
   };
   function paint() {
-    $('#frProg').innerHTML = `<b>🗺️ Oyun ${st.game}</b> · ${st.phase === 'p1' ? '1) sən deyirsən — müəllim çəkir' : '2) müəllim deyir — sən çək'}`;
+    $('#frProg').innerHTML = `<b>🗺️ Oyun ${st.game}</b> · ${st.phase === 'p1' ? '1) sən de' : '2) sən çək'}`;
     $('#blScore').textContent = `✅ ${st.ok} · ❌ ${st.bad}`;
     $('#mpMap').innerHTML = mapSvg();
     const box = $('#blTask');
     const g = item(st.g1);
     if (st.phase === 'p1') {
-      box.innerHTML = `<div class="tm-t">🎤 <b>Sənin növbən:</b> müəllim bura getmək istəyir: ${g.e} <b>${esc(st.g1)}</b> (${g.az}). Qırmızı oxdan başla və yolu addım-addım de — müəllim xəritədə çəkir.</div><div class="tm-ex ${st.tries ? 'show' : ''}"><button type="button" id="blExBtn">💡 Nümunə</button>${st.hist.length ? '<button type="button" id="mpUndo">↩️ Geri</button>' : ''}<span>${esc(nextHint(st.m, st.w, st.g1, st.tries))}</span></div>`;
+      box.innerHTML = `<div class="tm-t">🎤 Yolu de: 🔴 → ${g.e} <b>${esc(st.g1)}</b> (${g.az})</div><div class="tm-ex ${st.tries ? 'show' : ''}"><button type="button" id="blExBtn">💡 Nümunə</button>${st.hist.length ? '<button type="button" id="mpUndo">↩️ Geri</button>' : ''}<span>${esc(nextHint(st.m, st.w, st.g1, st.tries))}</span></div>`;
     } else {
       const fin = st.step >= rt2().steps.length;
-      box.innerHTML = `<div class="tm-t">✏️ <b>Müəllim deyir — sən çək:</b> ${fin ? 'indi hədəf yerə toxun — hansı yerdir?' : 'qırmızı oxdan başla, addımın sonundakı kəsişməyə toxun.'}</div><div class="tm-ex"><button type="button" id="blExBtn">📝 Mətn</button><span>${esc(p2Line())}</span></div>`;
+      box.innerHTML = `<div class="tm-t">✏️ ${fin ? 'Hədəf yerə toxun — hansı yerdir?' : 'Qulaq as və çək: addımın sonundakı kəsişməyə toxun.'}</div><div class="tm-ex"><button type="button" id="blExBtn">📝 Mətn</button><span>${esc(p2Line())}</span></div>`;
     }
-    $('#blExBtn').addEventListener('click', () => $('#blTask .tm-ex').classList.toggle('show'));
+    $('#blExBtn').addEventListener('click', () => {
+      $('#blTask .tm-ex').classList.toggle('show');
+      fitMap();
+    });
+    fitMap();
     const u = $('#mpUndo');
     if (u)
       u.addEventListener('click', () => {
