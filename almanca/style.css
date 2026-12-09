@@ -978,3 +978,32 @@ main.kn { padding-bottom: 40px; }
 .us-l span { font-weight: 600; }
 .us-u, .us-b { color: #1580c0; }
 .us-m { color: #8a7a70; font-size: 10px; padding-left: 40px; }
+
+/* Xəritə oyunu */
+.mp-mid { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.mp-wrap { position: relative; flex: none; }
+.mp-svg { display: block; width: 100%; max-width: min(100%, 46dvh); margin: 0 auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.mp .bl-chat { flex: 1; min-height: 70px; overflow-y: auto; }
+.mp .bl-task .tm-t { padding: 6px 10px; font-size: 13.5px; }
+.mp .tm-ex button + button { margin-left: -2px; }
+.mp-st { stroke: #d6cebf; stroke-width: 17; stroke-linecap: round; }
+.mp-sl { font-size: 8.5px; fill: #6f6658; text-anchor: middle; font-weight: 600; letter-spacing: .2px; pointer-events: none; }
+.mp-seg { stroke: #1e6fd9; stroke-width: 5.5; stroke-linecap: round; animation: mpDraw .5s ease-out; }
+.mp-seg.bad { stroke: #e0262b; stroke-dasharray: 8 6; animation: none; }
+.mp-old { stroke: #9bb7dc; stroke-width: 4; stroke-dasharray: 3 6; stroke-linecap: round; }
+@keyframes mpDraw { from { stroke-dasharray: 0 400; } to { stroke-dasharray: 400 0; } }
+.mp-amp { font-size: 12px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mp-ci { font-size: 14px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mp-cl { font-size: 7.5px; text-anchor: middle; fill: #7a4b1c; font-weight: 700; pointer-events: none; }
+.mp-pi { font-size: 18px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mp-pt { font-size: 9px; text-anchor: middle; fill: #2d2a26; font-weight: 700; pointer-events: none; }
+.mp-pl.pick { cursor: pointer; }
+.mp-pl.pick rect { fill: rgba(30, 111, 217, .07); stroke: #9bb7dc; stroke-dasharray: 3 3; rx: 8; }
+.mp-goal { fill: rgba(240, 160, 64, .18); stroke: #f0a040; stroke-width: 2.5; stroke-dasharray: 5 4; animation: mpPulse 1.4s ease-in-out infinite; }
+@keyframes mpPulse { 50% { stroke-width: 4; } }
+.mp-start { fill: none; stroke: #e0262b; stroke-width: 2; stroke-dasharray: 3 3; }
+.mp-node { fill: transparent; cursor: pointer; }
+.mp-node:hover, .mp-node:active { fill: rgba(30, 111, 217, .15); }
+.mp-toast { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); background: rgba(31, 42, 68, .9); color: #fff; font-size: 13px; padding: 5px 12px; border-radius: 99px; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; }
+.mp-toast.show { opacity: 1; }
+.mp-toast:empty { display: none; }

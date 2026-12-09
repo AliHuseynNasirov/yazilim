@@ -1677,6 +1677,57 @@ export const CATEGORIES = [
           ['Vielen Dank!', 'Çox sağ olun!'],
         ],
       },
+      {
+        id: 'yol-karte',
+        title: '🗺️ Xəritə oyunu: Wie komme ich zum …?',
+        situation:
+          'Kitabın 6-cı bölməsi ("Orientierung in der Stadt", "Wegbeschreibungen"). Hər oyunda yeni xəritə: küçələr, yerlər, işıqforlar (🚦) və döngədəki mağazalar. Əvvəl müəllim soruşur — "Entschuldigung, wie komme ich zum Kino?" — sən yolu addım-addım deyirsən ("Du gehst geradeaus bis zur Ampel." · "Dann biegst du links ab in die Goethestraße." · "Das Kino ist rechts."), müəllim xəritədə oxla çəkir. Sonra müəllim özünə yer seçir və yolu deyir — sən xəritədə çəkirsən. Yolu istədiyin kimi göstərə bilərsən — əsas odur ki, xəritəyə uyğun olsun.',
+        karte: true,
+        lines: [
+          ['A', 'Entschuldigung, wo gibt es hier ein Café?', 'Bağışlayın, burada kafe haradadır?'],
+          ['B', 'Das Café in der Berliner Straße ist schön und nicht weit.', 'Berliner küçəsindəki kafe gözəldir və uzaq deyil.'],
+          ['B', 'Du gehst hier links in die Goethestraße und dann rechts in die Berliner Straße.', 'Buradan sola, Goethe küçəsinə, sonra sağa, Berliner küçəsinə dönürsən.'],
+          ['B', 'Das Café ist rechts.', 'Kafe sağdadır.'],
+          ['A', 'Vielen Dank!', 'Çox sağ ol!'],
+        ],
+        rule: {
+          title: 'Wegbeschreibung: geradeaus, links, rechts, abbiegen',
+          focus: 'Giving directions with "du": Du gehst geradeaus (bis zur Ampel / bis zur Kreuzung / bis zur Goethestraße). Dann biegst du links/rechts ab (in die … straße). An der Ampel gehst du rechts. Du nimmst die zweite Straße links. Das Kino ist rechts. Separable verb abbiegen, verb in second position after "Dann", zum/zur, an der / am (Dativ), in die (Akkusativ).',
+          text: [
+            'İstiqamət: <b>geradeaus</b> (düz) · <b>links</b> (sola) · <b>rechts</b> (sağa).',
+            '<i>Du gehst geradeaus <b>bis zur</b> Ampel / <b>bis zur</b> Kreuzung / <b>bis zur</b> Goethestraße / <b>bis zum</b> Kiosk.</i>',
+            '<b>abbiegen</b> ayrılan feldir: <i>Du <b>biegst</b> links <b>ab</b>.</i> · <i>Dann biegst du rechts <b>ab in die</b> Goethestraße.</i>',
+            '"Dann"dan sonra fel ikinci yerdədir: <i>Dann <b>gehst du</b> links.</i> ("Dann du gehst" yox)',
+            'Harada? (Dativ): <i><b>an der</b> Ampel, <b>an der</b> Kreuzung, <b>am</b> Kiosk</i>. Hara? (Akkusativ): <i><b>in die</b> Goethestraße</i>.',
+            'Sonda: <i>Das Kino ist <b>rechts</b>.</i> · <i>Die Post ist <b>links</b>.</i>',
+          ],
+          tables: [
+            {
+              head: ['Necə deyilir', 'Mənası'],
+              rows: [
+                ['Du gehst geradeaus bis zur Ampel.', 'İşıqfora qədər düz gedirsən.'],
+                ['Dann biegst du links ab.', 'Sonra sola dönürsən.'],
+                ['An der Kreuzung gehst du rechts.', 'Kəsişmədə sağa gedirsən.'],
+                ['Du nimmst die zweite Straße links.', 'İkinci küçədən sola dönürsən.'],
+                ['Das Café ist rechts.', 'Kafe sağdadır.'],
+              ],
+            },
+          ],
+          tips: ['Tez-tez edilən səhvlər: ❌ Dann du gehst → ✅ Dann gehst du · ❌ Du biegst links → ✅ Du biegst links ab · ❌ bis zum Ampel → ✅ bis zur Ampel · ❌ in der Goethestraße abbiegen → ✅ in die Goethestraße'],
+        },
+        vocab: [
+          ['geradeaus', 'düz'],
+          ['links / rechts', 'sola / sağa'],
+          ['abbiegen', 'dönmək'],
+          ['die Ampel', 'işıqfor'],
+          ['die Kreuzung', 'kəsişmə, yol ayrıcı'],
+          ['die Ecke', 'künc, döngə'],
+          ['die Straße', 'küçə'],
+          ['bis zur / bis zum', '… qədər'],
+          ['Wie komme ich zum …?', '… necə gedim?'],
+          ['nicht weit', 'uzaq deyil'],
+        ],
+      },
     ],
   },
   {
